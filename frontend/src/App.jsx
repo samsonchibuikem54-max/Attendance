@@ -36,7 +36,7 @@ export default function App() {
     email: 'mrib@fedpolyoko.edu.ng'
   });
 
-  // Admin Auth State (Default to 'login' for clean signed-out state)
+  // Admin Auth State
   const [adminAuthState, setAdminAuthState] = useState('login'); // 'login' | 'app'
   const [adminActiveTab, setAdminActiveTab] = useState('admin-dashboard');
   const [adminUser, setAdminUser] = useState({
@@ -176,10 +176,7 @@ export default function App() {
       <HomePage
         goToLogin={() => setLecturerAuthState('login')}
         goToRegister={() => setLecturerAuthState('register')}
-        goToAdmin={() => {
-          window.history.pushState({}, '', '/admin');
-          setPathname('/admin');
-        }}
+        goToApp={() => setLecturerAuthState('login')}
       />
     );
   }
