@@ -96,11 +96,15 @@ app.post('/api/admin/lecturers', (req, res) => {
 
 // Dashboard & Session Data
 app.get('/api/dashboard', (req, res) => {
-  const courseCode = req.query.course || 'SWD311';
+  let courseCode = (req.query.course || '').trim();
   const level = req.query.level || 'HND1';
   const dateStr = req.query.date || '2026-08-17';
 
-  const courseObj = db.courses.find(c => c.code === courseCode) || db.courses[0];
+  if (!courseCode && db.courses.length > 0) {
+    courseCode = db.courses[0].code;
+  }
+
+  const courseObj = db.courses.find(c => c.code === courseCode) || db.courses[0] || null;
   const stats = db.getStats(courseCode, level, dateStr);
   const session = db.getSession(courseCode, level, dateStr);
   const recordedDates = db.getRecordedDates(courseCode);
@@ -108,14 +112,14 @@ app.get('/api/dashboard', (req, res) => {
   res.json({
     stats,
     courseInfo: {
-      courseCode: courseObj.code,
-      courseTitle: courseObj.title,
-      department: courseObj.department || 'Software Department',
-      level: courseObj.level,
-      lecturer: courseObj.lecturer,
-      semester: courseObj.semester,
+      courseCode: courseObj ? courseObj.code : '',
+      courseTitle: courseObj ? courseObj.title : '',
+      department: courseObj ? (courseObj.department || 'Software Department') : 'Software Department',
+      level: courseObj ? courseObj.level : level,
+      lecturer: courseObj ? courseObj.lecturer : 'MR IB',
+      semester: courseObj ? courseObj.semester : '1st Semester',
       date: dateStr,
-      isLocked: session.isLocked
+      isLocked: session ? session.isLocked : false
     },
     recordedDates,
     courses: db.courses,
@@ -127,15 +131,19 @@ app.get('/api/dashboard', (req, res) => {
 
 // Student Management & Attendance
 app.get('/api/students', (req, res) => {
-  const courseCode = req.query.course || 'SWD311';
+  let courseCode = (req.query.course || '').trim();
   const level = req.query.level || 'HND1';
   const dateStr = req.query.date || '2026-08-17';
   const search = (req.query.search || '').toLowerCase();
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 5;
 
+  if (!courseCode && db.courses.length > 0) {
+    courseCode = db.courses[0].code;
+  }
+
   const session = db.getSession(courseCode, level, dateStr);
-  let filtered = session.students;
+  let filtered = session ? session.students : [];
 
   if (search) {
     filtered = filtered.filter(s =>
@@ -154,7 +162,7 @@ app.get('/api/students', (req, res) => {
     page,
     totalPages,
     stats: db.getStats(courseCode, level, dateStr),
-    isLocked: session.isLocked
+    isLocked: session ? session.isLocked : false
   });
 });
 
