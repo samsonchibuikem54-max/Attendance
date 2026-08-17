@@ -269,13 +269,16 @@ export default function App() {
             {lecturerContent}
           </div>
 
-          <footer className="mt-10 pt-4 border-t border-slate-300/80 text-center text-xs text-slate-500 font-medium space-y-1">
-            <p className="font-bold text-slate-700">
-              Developed & Designed by samzzy.dev © 2026 Federal Polytechnic Oko. All Rights Reserved.
-            </p>
-            <p className="text-[11px] text-slate-400">
-              Fed Poly Oko Portal For Online Class Attendance Checking & Lecturer Management System
-            </p>
+          <footer className="mt-10 pt-4 border-t border-slate-300/80 text-center text-xs text-slate-500 font-medium flex flex-col items-center space-y-2">
+            <img src="/logo.png" alt="Federal Poly Oko Emblem" className="w-8 h-8 object-contain drop-shadow-sm" />
+            <div>
+              <p className="font-bold text-slate-700">
+                Developed & Designed by samzzy.dev © 2026 Federal Polytechnic Oko. All Rights Reserved.
+              </p>
+              <p className="text-[11px] text-slate-400 mt-0.5">
+                Fed Poly Oko Portal For Online Class Attendance Checking & Lecturer Management System
+              </p>
+            </div>
           </footer>
         </main>
       </div>

@@ -94,14 +94,17 @@ export default function HomePage({ goToLogin, goToRegister, goToApp }) {
 
       </main>
 
-      {/* Footer with Samson Chibuikem Credit */}
-      <footer className="w-full border-t border-yellow-400/30 pt-5 text-center text-xs text-blue-200 font-medium relative z-10 space-y-1">
-        <p className="font-black text-yellow-300 text-sm tracking-wide">
-          Developed & Designed by samzzy.dev
-        </p>
-        <p className="text-[11px] text-blue-200 font-bold">
-          © 2026 Federal Polytechnic Oko. All Rights Reserved.
-        </p>
+      {/* Footer with Crest Logo & samzzy.dev Credit */}
+      <footer className="w-full border-t border-yellow-400/30 pt-5 text-center text-xs text-blue-200 font-medium relative z-10 flex flex-col items-center space-y-2">
+        <img src="/logo.png" alt="Federal Poly Oko Emblem" className="w-10 h-10 object-contain drop-shadow-md" />
+        <div>
+          <p className="font-black text-yellow-300 text-sm tracking-wide">
+            Developed & Designed by samzzy.dev
+          </p>
+          <p className="text-[11px] text-blue-200 font-bold mt-0.5">
+            © 2026 Federal Polytechnic Oko. All Rights Reserved.
+          </p>
+        </div>
       </footer>
 
     </div>
