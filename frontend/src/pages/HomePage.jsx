@@ -3,16 +3,23 @@ import Logo from '../components/Logo';
 
 export default function HomePage({ goToLogin, goToRegister, goToApp }) {
   return (
-    <div className="min-h-screen w-full bg-[#071933] text-white flex flex-col justify-between relative overflow-hidden font-sans py-8 px-6">
+    <div className="min-h-screen w-full bg-gradient-to-br from-[#051329] via-[#071933] to-[#0D284D] text-white flex flex-col justify-between relative overflow-hidden font-sans py-8 px-6">
       
+      {/* Dynamic Gold & Royal Navy Background Swirls */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -right-24 w-96 h-96 bg-yellow-400/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+
       {/* Centered Logo & School Name Header */}
       <header className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center relative z-10 space-y-3">
-        <Logo size="lg" />
+        <div className="p-3 bg-gradient-to-b from-yellow-400/20 to-amber-500/10 rounded-3xl border border-yellow-400/40 shadow-xl backdrop-blur-md">
+          <Logo size="lg" />
+        </div>
         <div>
-          <h1 className="font-black text-xl sm:text-2xl tracking-wide text-white leading-snug">
+          <h1 className="font-black text-xl sm:text-3xl tracking-wide text-white leading-snug drop-shadow-md">
             FEDERAL POLYTECHNIC OKO
           </h1>
-          <p className="text-xs font-bold text-yellow-400 tracking-wider uppercase mt-1">
+          <p className="text-xs sm:text-sm font-extrabold text-yellow-400 tracking-widest uppercase mt-1 drop-shadow-xs">
             ATTENDANCE & ACADEMIC MANAGEMENT SYSTEM
           </p>
         </div>
@@ -21,59 +28,66 @@ export default function HomePage({ goToLogin, goToRegister, goToApp }) {
       {/* Main Hero Welcome Section */}
       <main className="w-full max-w-4xl mx-auto text-center relative z-10 flex-1 flex flex-col justify-center items-center py-10">
         
-        {/* Main Heading */}
-        <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight max-w-3xl">
-          Streamlined Class Attendance & Marks Management System
+        {/* Main Heading with Golden Yellow Text Highlights */}
+        <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight max-w-3xl drop-shadow-md">
+          Streamlined Class Attendance &{' '}
+          <span className="bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 bg-clip-text text-transparent">
+            Marks Management
+          </span>
         </h2>
 
-        <p className="mt-5 text-sm sm:text-base text-blue-200/90 max-w-2xl font-medium leading-relaxed">
+        <p className="mt-5 text-sm sm:text-base text-blue-100 max-w-2xl font-semibold leading-relaxed drop-shadow-xs">
           Designed for Lecturers to take live class attendance, manage student rosters across ND1, ND2, HND1 & HND2, and record Continuous Assessment grades.
         </p>
 
-        {/* Action Buttons (Navigates directly to the Site Proper / Dashboard / Sign In) */}
+        {/* Action Buttons (Gold & Deep Blue Mixture) */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md">
+          
+          {/* Royal Blue Button with Gold Accent Hover */}
           <button
             onClick={goToApp || goToLogin}
-            className="w-full sm:w-auto px-8 py-3.5 bg-[#1657D9] hover:bg-blue-600 text-white font-black rounded-2xl text-sm shadow-xl transition-all"
+            className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-black rounded-2xl text-sm shadow-xl border border-blue-400/30 transition-all transform hover:scale-[1.02]"
           >
             Lecturer Sign In
           </button>
 
+          {/* Golden Yellow Button */}
           <button
             onClick={goToRegister}
-            className="w-full sm:w-auto px-8 py-3.5 bg-yellow-400 hover:bg-yellow-500 text-blue-950 font-black rounded-2xl text-sm shadow-xl transition-all"
+            className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-500 hover:to-amber-600 text-blue-950 font-black rounded-2xl text-sm shadow-xl border border-yellow-300 transition-all transform hover:scale-[1.02]"
           >
             Register Account
           </button>
+
         </div>
 
-        {/* Clean Feature Cards (Without icons) */}
+        {/* Mixed Navy & Gold Feature Cards */}
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full text-left">
           
-          <div className="bg-[#0D2340] p-5 rounded-2xl border border-blue-900/60 shadow-lg">
-            <h3 className="font-extrabold text-sm text-white">Live Attendance Sheet</h3>
-            <p className="text-xs text-blue-200 mt-2 font-medium leading-relaxed">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+            <h3 className="font-black text-sm text-yellow-300">Live Attendance Sheet</h3>
+            <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Mark student presence with single-click toggle controls during lectures.
             </p>
           </div>
 
-          <div className="bg-[#0D2340] p-5 rounded-2xl border border-blue-900/60 shadow-lg">
-            <h3 className="font-extrabold text-sm text-white">Gradebook & Scores</h3>
-            <p className="text-xs text-blue-200 mt-2 font-medium leading-relaxed">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+            <h3 className="font-black text-sm text-yellow-300">Gradebook & Scores</h3>
+            <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Record CA tests, attendance scores, and final exam marks with auto grading.
             </p>
           </div>
 
-          <div className="bg-[#0D2340] p-5 rounded-2xl border border-blue-900/60 shadow-lg">
-            <h3 className="font-extrabold text-sm text-white">Multi-Date Calendar</h3>
-            <p className="text-xs text-blue-200 mt-2 font-medium leading-relaxed">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+            <h3 className="font-black text-sm text-yellow-300">Multi-Date Calendar</h3>
+            <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Take attendance for any academic date with full history tracking.
             </p>
           </div>
 
-          <div className="bg-[#0D2340] p-5 rounded-2xl border border-blue-900/60 shadow-lg">
-            <h3 className="font-extrabold text-sm text-white">Software & Networking</h3>
-            <p className="text-xs text-blue-200 mt-2 font-medium leading-relaxed">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+            <h3 className="font-black text-sm text-yellow-300">Software & Networking</h3>
+            <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Tailored rosters for Software and Networking departments across ND & HND.
             </p>
           </div>
@@ -83,11 +97,11 @@ export default function HomePage({ goToLogin, goToRegister, goToApp }) {
       </main>
 
       {/* Footer with Samson Chibuikem Credit */}
-      <footer className="w-full border-t border-blue-900/40 pt-5 text-center text-xs text-blue-300 font-medium relative z-10 space-y-1">
-        <p className="font-extrabold text-white text-sm">
+      <footer className="w-full border-t border-yellow-400/30 pt-5 text-center text-xs text-blue-200 font-medium relative z-10 space-y-1">
+        <p className="font-black text-yellow-300 text-sm tracking-wide">
           Developed & Designed by Samson Chibuikem
         </p>
-        <p className="text-[11px] text-blue-300">
+        <p className="text-[11px] text-blue-200 font-bold">
           © 2026 Federal Polytechnic Oko. All Rights Reserved.
         </p>
       </footer>
