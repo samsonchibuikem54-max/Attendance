@@ -44,113 +44,118 @@ export default function LoginPage({ onLogin, goToRegister }) {
       {/* Top Spacer */}
       <div></div>
 
-      {/* Main Rich Dark Navy Card with Golden Yellow 2px Border (NO WHITE BACKGROUND) */}
-      <div className="w-full max-w-md bg-[#091D3B] text-white rounded-3xl shadow-2xl p-8 border-2 border-yellow-400 mx-auto relative z-10 backdrop-blur-md">
+      {/* Awesome Mixed Gold & Blue Gradient Border Wrapper */}
+      <div className="w-full max-w-md mx-auto relative z-10 p-[2px] rounded-3xl bg-gradient-to-r from-yellow-400 via-amber-400 to-blue-600 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
         
-        {/* Authentic Crest Logo & Header */}
-        <div className="flex flex-col items-center text-center mb-6">
-          <Logo size="lg" className="mb-3 transform hover:scale-105 transition-transform" />
-          <h1 className="text-xl font-black text-white tracking-tight drop-shadow-sm">
-            FEDERAL POLYTECHNIC OKO
-          </h1>
-          <p className="text-[10px] font-extrabold text-yellow-400 tracking-widest uppercase mt-1">
-            ATTENDANCE & ACADEMIC SYSTEM
-          </p>
-
-          <div className="mt-4 pt-3 border-t border-blue-900/80 w-full">
-            <h2 className="text-lg font-extrabold text-white">Welcome Back!</h2>
-            <p className="text-xs text-blue-200 font-medium mt-0.5">Sign in to continue to your Lecturer Portal</p>
-          </div>
-        </div>
-
-        {/* Error Alert */}
-        {error && (
-          <div className="mb-4 p-3 bg-rose-950/80 border border-rose-500/60 text-rose-200 rounded-xl text-xs flex items-center space-x-2">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Main Rich Dark Navy Card Container */}
+        <div className="w-full bg-[#091D3B] text-white rounded-[22px] p-8 backdrop-blur-md">
           
-          {/* Email Field */}
-          <div>
-            <label className="block text-xs font-bold text-yellow-300 mb-1">Email Address</label>
-            <div className="relative">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
-              />
-              <Mail className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
+          {/* Authentic Crest Logo & Header */}
+          <div className="flex flex-col items-center text-center mb-6">
+            <Logo size="lg" className="mb-3 transform hover:scale-105 transition-transform" />
+            <h1 className="text-xl font-black text-white tracking-tight drop-shadow-sm">
+              FEDERAL POLYTECHNIC OKO
+            </h1>
+            <p className="text-[10px] font-extrabold text-yellow-400 tracking-widest uppercase mt-1">
+              ATTENDANCE & ACADEMIC SYSTEM
+            </p>
+
+            <div className="mt-4 pt-3 border-t border-blue-900/80 w-full">
+              <h2 className="text-lg font-extrabold text-white">Welcome Back!</h2>
+              <p className="text-xs text-blue-200 font-medium mt-0.5">Sign in to continue to your Lecturer Portal</p>
             </div>
           </div>
 
-          {/* Password Field */}
-          <div>
-            <label className="block text-xs font-bold text-yellow-300 mb-1">Password</label>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3 text-blue-300 hover:text-white focus:outline-none"
+          {/* Error Alert */}
+          {error && (
+            <div className="mb-4 p-3 bg-rose-950/80 border border-rose-500/60 text-rose-200 rounded-xl text-xs flex items-center space-x-2">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {/* Login Form */}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            
+            {/* Email Field */}
+            <div>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Email Address</label>
+              <div className="relative">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                />
+                <Mail className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
+              </div>
+            </div>
+
+            {/* Password Field */}
+            <div>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Password</label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-3 text-blue-300 hover:text-white focus:outline-none"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {/* Remember me & Forgot password */}
+            <div className="flex items-center justify-between text-xs pt-1">
+              <label className="flex items-center space-x-2 cursor-pointer text-blue-200 font-semibold">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 rounded text-yellow-400 focus:ring-yellow-400 border-blue-700 bg-[#05162D]"
+                />
+                <span>Remember me</span>
+              </label>
+              <a 
+                href="#forgot" 
+                onClick={(e) => { e.preventDefault(); alert("Password reset instructions sent to your email!"); }} 
+                className="text-yellow-400 font-extrabold hover:underline"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+                Forgot Password?
+              </a>
             </div>
-          </div>
 
-          {/* Remember me & Forgot password */}
-          <div className="flex items-center justify-between text-xs pt-1">
-            <label className="flex items-center space-x-2 cursor-pointer text-blue-200 font-semibold">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded text-yellow-400 focus:ring-yellow-400 border-blue-700 bg-[#05162D]"
-              />
-              <span>Remember me</span>
-            </label>
-            <a 
-              href="#forgot" 
-              onClick={(e) => { e.preventDefault(); alert("Password reset instructions sent to your email!"); }} 
-              className="text-yellow-400 font-extrabold hover:underline"
+            {/* Login Button */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold rounded-xl shadow-xl transition-all text-xs mt-4 flex items-center justify-center space-x-2 border border-blue-400/40 disabled:opacity-50"
             >
-              Forgot Password?
-            </a>
+              {loading ? <span>Signing in...</span> : <span>Login</span>}
+            </button>
+          </form>
+
+          {/* Footer Link to Register */}
+          <div className="mt-6 pt-4 border-t border-blue-900/80 text-center text-xs text-blue-200 font-medium">
+            Don't have an account?{' '}
+            <button
+              onClick={goToRegister}
+              className="text-yellow-400 font-black hover:underline focus:outline-none"
+            >
+              Register here
+            </button>
           </div>
 
-          {/* Login Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold rounded-xl shadow-xl transition-all text-xs mt-4 flex items-center justify-center space-x-2 border border-blue-400/40 disabled:opacity-50"
-          >
-            {loading ? <span>Signing in...</span> : <span>Login</span>}
-          </button>
-        </form>
-
-        {/* Footer Link to Register */}
-        <div className="mt-6 pt-4 border-t border-blue-900/80 text-center text-xs text-blue-200 font-medium">
-          Don't have an account?{' '}
-          <button
-            onClick={goToRegister}
-            className="text-yellow-400 font-black hover:underline focus:outline-none"
-          >
-            Register here
-          </button>
         </div>
       </div>
 

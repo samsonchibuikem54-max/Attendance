@@ -51,130 +51,135 @@ export default function RegisterPage({ onRegister, goToLogin }) {
       {/* Top Spacer */}
       <div></div>
 
-      {/* Main Rich Dark Navy Register Card with Golden Yellow 2px Border (NO WHITE BACKGROUND) */}
-      <div className="w-full max-w-md bg-[#091D3B] text-white rounded-3xl shadow-2xl p-8 border-2 border-yellow-400 mx-auto relative z-10 backdrop-blur-md">
+      {/* Awesome Mixed Gold & Blue Gradient Border Wrapper */}
+      <div className="w-full max-w-md mx-auto relative z-10 p-[2px] rounded-3xl bg-gradient-to-r from-yellow-400 via-amber-400 to-blue-600 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
         
-        {/* Crest Logo & Header */}
-        <div className="flex flex-col items-center text-center mb-5">
-          <Logo size="lg" className="mb-3 transform hover:scale-105 transition-transform" />
-          <h1 className="text-xl font-black text-white tracking-tight drop-shadow-sm">
-            FEDERAL POLYTECHNIC OKO
-          </h1>
-          <p className="text-[10px] font-extrabold text-yellow-400 tracking-widest uppercase mt-1">
-            ATTENDANCE & ACADEMIC SYSTEM
-          </p>
+        {/* Main Rich Dark Navy Card Container */}
+        <div className="w-full bg-[#091D3B] text-white rounded-[22px] p-8 backdrop-blur-md">
+          
+          {/* Crest Logo & Header */}
+          <div className="flex flex-col items-center text-center mb-5">
+            <Logo size="lg" className="mb-3 transform hover:scale-105 transition-transform" />
+            <h1 className="text-xl font-black text-white tracking-tight drop-shadow-sm">
+              FEDERAL POLYTECHNIC OKO
+            </h1>
+            <p className="text-[10px] font-extrabold text-yellow-400 tracking-widest uppercase mt-1">
+              ATTENDANCE & ACADEMIC SYSTEM
+            </p>
 
-          <div className="mt-4 pt-3 border-t border-blue-900/80 w-full">
-            <h2 className="text-lg font-extrabold text-white">Create New Account</h2>
-            <p className="text-xs text-blue-200 font-medium mt-0.5">Fill in your details to create your lecturer account</p>
-          </div>
-        </div>
-
-        {/* Error Alert */}
-        {error && (
-          <div className="mb-4 p-3 bg-rose-950/80 border border-rose-500/60 text-rose-200 rounded-xl text-xs flex items-center space-x-2">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          {/* Full Name */}
-          <div>
-            <label className="block text-xs font-bold text-yellow-300 mb-1">Full Name</label>
-            <div className="relative">
-              <input
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Enter your full name"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
-              />
-              <User className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
+            <div className="mt-4 pt-3 border-t border-blue-900/80 w-full">
+              <h2 className="text-lg font-extrabold text-white">Create New Account</h2>
+              <p className="text-xs text-blue-200 font-medium mt-0.5">Fill in your details to create your lecturer account</p>
             </div>
           </div>
 
-          {/* Email */}
-          <div>
-            <label className="block text-xs font-bold text-yellow-300 mb-1">Institutional Email</label>
-            <div className="relative">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
-              />
-              <Mail className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
+          {/* Error Alert */}
+          {error && (
+            <div className="mb-4 p-3 bg-rose-950/80 border border-rose-500/60 text-rose-200 rounded-xl text-xs flex items-center space-x-2">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+              <span>{error}</span>
             </div>
+          )}
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-3.5">
+            {/* Full Name */}
+            <div>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Full Name</label>
+              <div className="relative">
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Enter your full name"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                />
+                <User className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
+              </div>
+            </div>
+
+            {/* Email */}
+            <div>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Institutional Email</label>
+              <div className="relative">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                />
+                <Mail className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
+              </div>
+            </div>
+
+            {/* Password */}
+            <div>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Password</label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a password"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-3 text-blue-300 hover:text-white focus:outline-none"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {/* Confirm Password */}
+            <div>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Confirm Password</label>
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  required
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm your password"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute right-3.5 top-3 text-blue-300 hover:text-white focus:outline-none"
+                >
+                  {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            {/* Register Button */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-500 hover:to-amber-600 text-blue-950 font-black rounded-xl shadow-xl transition-all text-xs mt-3 border border-yellow-300 disabled:opacity-50"
+            >
+              {loading ? <span>Creating account...</span> : <span>Register Account</span>}
+            </button>
+          </form>
+
+          {/* Footer Link to Login */}
+          <div className="mt-5 pt-4 border-t border-blue-900/80 text-center text-xs text-blue-200 font-medium">
+            Already have an account?{' '}
+            <button
+              onClick={goToLogin}
+              className="text-yellow-400 font-black hover:underline focus:outline-none"
+            >
+              Login here
+            </button>
           </div>
 
-          {/* Password */}
-          <div>
-            <label className="block text-xs font-bold text-yellow-300 mb-1">Password</label>
-            <div className="relative">
-              <input
-                type={showPassword ? 'text' : 'password'}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Create a password"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-3 text-blue-300 hover:text-white focus:outline-none"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Confirm Password */}
-          <div>
-            <label className="block text-xs font-bold text-yellow-300 mb-1">Confirm Password</label>
-            <div className="relative">
-              <input
-                type={showConfirmPassword ? 'text' : 'password'}
-                required
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm your password"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3.5 top-3 text-blue-300 hover:text-white focus:outline-none"
-              >
-                {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Register Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-500 hover:to-amber-600 text-blue-950 font-black rounded-xl shadow-xl transition-all text-xs mt-3 border border-yellow-300 disabled:opacity-50"
-          >
-            {loading ? <span>Creating account...</span> : <span>Register Account</span>}
-          </button>
-        </form>
-
-        {/* Footer Link to Login */}
-        <div className="mt-5 pt-4 border-t border-blue-900/80 text-center text-xs text-blue-200 font-medium">
-          Already have an account?{' '}
-          <button
-            onClick={goToLogin}
-            className="text-yellow-400 font-black hover:underline focus:outline-none"
-          >
-            Login here
-          </button>
         </div>
       </div>
 
