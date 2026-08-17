@@ -51,8 +51,8 @@ export default function RegisterPage({ onRegister, goToLogin }) {
       {/* Top Spacer */}
       <div></div>
 
-      {/* Register Card */}
-      <div className="w-full max-w-md bg-white text-gray-900 rounded-3xl shadow-2xl p-8 border border-yellow-400/20 mx-auto relative z-10">
+      {/* Main Register Card with Vibrant Golden Yellow Border */}
+      <div className="w-full max-w-md bg-white text-gray-900 rounded-3xl shadow-2xl p-8 border-2 border-yellow-400 mx-auto relative z-10">
         
         {/* Crest Logo & Header */}
         <div className="flex flex-col items-center text-center mb-5">
@@ -90,7 +90,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Enter your full name"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399] transition-all bg-gray-50/50 font-medium"
+                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-gray-50/50 font-medium"
               />
               <User className="w-4 h-4 text-gray-400 absolute right-3.5 top-3" />
             </div>
@@ -106,7 +106,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399] transition-all bg-gray-50/50 font-medium"
+                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-gray-50/50 font-medium"
               />
               <Mail className="w-4 h-4 text-gray-400 absolute right-3.5 top-3" />
             </div>
@@ -122,7 +122,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a password"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399] transition-all bg-gray-50/50 font-medium"
+                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-gray-50/50 font-medium"
               />
               <button
                 type="button"
@@ -144,7 +144,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm your password"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399] transition-all bg-gray-50/50 font-medium"
+                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-gray-50/50 font-medium"
               />
               <button
                 type="button"
@@ -160,7 +160,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-500 hover:to-amber-600 text-blue-950 font-black rounded-xl shadow-lg transition-all text-xs mt-3 disabled:opacity-50"
+            className="w-full py-3 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-500 hover:to-amber-600 text-blue-950 font-black rounded-xl shadow-lg transition-all text-xs mt-3 border border-yellow-300 disabled:opacity-50"
           >
             {loading ? <span>Creating account...</span> : <span>Register Account</span>}
           </button>
@@ -171,7 +171,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
           Already have an account?{' '}
           <button
             onClick={goToLogin}
-            className="text-[#003399] font-black hover:underline focus:outline-none"
+            className="text-blue-700 font-black hover:underline focus:outline-none"
           >
             Login here
           </button>

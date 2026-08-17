@@ -44,8 +44,8 @@ export default function LoginPage({ onLogin, goToRegister }) {
       {/* Top Spacer */}
       <div></div>
 
-      {/* Main Glassmorphism Login Card */}
-      <div className="w-full max-w-md bg-white text-gray-900 rounded-3xl shadow-2xl p-8 border border-yellow-400/20 mx-auto relative z-10">
+      {/* Main Form Card with Vibrant Golden Yellow Border */}
+      <div className="w-full max-w-md bg-white text-gray-900 rounded-3xl shadow-2xl p-8 border-2 border-yellow-400 mx-auto relative z-10">
         
         {/* Authentic Crest Logo & Header */}
         <div className="flex flex-col items-center text-center mb-6">
@@ -84,7 +84,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399] focus:border-transparent transition-all bg-gray-50/50 font-medium"
+                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-gray-50/50 font-medium"
               />
               <Mail className="w-4 h-4 text-gray-400 absolute right-3.5 top-3" />
             </div>
@@ -100,7 +100,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399] focus:border-transparent transition-all bg-gray-50/50 font-medium"
+                className="w-full px-3.5 py-2.5 pr-10 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-gray-50/50 font-medium"
               />
               <button
                 type="button"
@@ -119,14 +119,14 @@ export default function LoginPage({ onLogin, goToRegister }) {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded text-[#003399] focus:ring-[#003399] border-gray-300"
+                className="w-4 h-4 rounded text-blue-600 focus:ring-blue-600 border-gray-300"
               />
               <span>Remember me</span>
             </label>
             <a 
               href="#forgot" 
               onClick={(e) => { e.preventDefault(); alert("Password reset instructions sent to your email!"); }} 
-              className="text-[#003399] font-extrabold hover:underline"
+              className="text-blue-700 font-extrabold hover:underline"
             >
               Forgot Password?
             </a>
@@ -136,7 +136,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-gradient-to-r from-[#003399] to-indigo-700 hover:from-[#002673] hover:to-indigo-800 text-white font-extrabold rounded-xl shadow-lg transition-all text-xs mt-4 flex items-center justify-center space-x-2 disabled:opacity-50"
+            className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold rounded-xl shadow-lg transition-all text-xs mt-4 flex items-center justify-center space-x-2 border border-blue-500 disabled:opacity-50"
           >
             {loading ? <span>Signing in...</span> : <span>Login</span>}
           </button>
@@ -147,7 +147,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
           Don't have an account?{' '}
           <button
             onClick={goToRegister}
-            className="text-[#003399] font-black hover:underline focus:outline-none"
+            className="text-blue-700 font-black hover:underline focus:outline-none"
           >
             Register here
           </button>
