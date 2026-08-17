@@ -35,41 +35,33 @@ export default function LoginPage({ onLogin, goToRegister }) {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col justify-between bg-gradient-to-br from-[#051329] via-[#071933] to-[#0D284D] text-white relative overflow-hidden font-sans py-8 px-4">
+    <div className="min-h-screen w-full flex flex-col justify-between bg-[#071933] text-white relative overflow-hidden font-sans py-8 px-4">
       
-      {/* Background Swirl Effects */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Top Spacer */}
-      <div></div>
-
-      {/* Awesome Mixed Gold & Blue Gradient Border Wrapper */}
-      <div className="w-full max-w-md mx-auto relative z-10 p-[2px] rounded-3xl bg-gradient-to-r from-yellow-400 via-amber-400 to-blue-600 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+      <div className="w-full max-w-md mx-auto relative z-10 my-auto">
         
-        {/* Main Rich Dark Navy Card Container */}
-        <div className="w-full bg-[#091D3B] text-white rounded-[22px] p-8 backdrop-blur-md">
+        {/* Authentic Executive Polytechnic Card */}
+        <div className="w-full bg-[#0A1F3D] text-white rounded-3xl p-8 border border-amber-500/30 shadow-2xl">
           
           {/* Authentic Crest Logo & Header */}
           <div className="flex flex-col items-center text-center mb-6">
-            <Logo size="lg" className="mb-3 transform hover:scale-105 transition-transform" />
-            <h1 className="text-xl font-black text-white tracking-tight drop-shadow-sm">
+            <Logo size="lg" className="mb-3" />
+            <h1 className="text-xl font-black text-white tracking-tight">
               FEDERAL POLYTECHNIC OKO
             </h1>
-            <p className="text-[10px] font-extrabold text-yellow-400 tracking-widest uppercase mt-1">
+            <p className="text-[10px] font-extrabold text-amber-400 tracking-widest uppercase mt-1">
               ATTENDANCE & ACADEMIC SYSTEM
             </p>
 
-            <div className="mt-4 pt-3 border-t border-blue-900/80 w-full">
-              <h2 className="text-lg font-extrabold text-white">Welcome Back!</h2>
+            <div className="mt-4 pt-3 border-t border-blue-900/60 w-full">
+              <h2 className="text-lg font-bold text-white">Welcome Back!</h2>
               <p className="text-xs text-blue-200 font-medium mt-0.5">Sign in to continue to your Lecturer Portal</p>
             </div>
           </div>
 
           {/* Error Alert */}
           {error && (
-            <div className="mb-4 p-3 bg-rose-950/80 border border-rose-500/60 text-rose-200 rounded-xl text-xs flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+            <div className="mb-4 p-3 bg-red-950/80 border border-red-500/60 text-red-200 rounded-xl text-xs flex items-center space-x-2">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-400" />
               <span>{error}</span>
             </div>
           )}
@@ -79,7 +71,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
             
             {/* Email Field */}
             <div>
-              <label className="block text-xs font-bold text-yellow-300 mb-1">Email Address</label>
+              <label className="block text-xs font-bold text-amber-300 mb-1">Email Address</label>
               <div className="relative">
                 <input
                   type="email"
@@ -87,7 +79,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 bg-[#05152B] text-white placeholder-blue-300/50 font-medium"
                 />
                 <Mail className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
               </div>
@@ -95,7 +87,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
 
             {/* Password Field */}
             <div>
-              <label className="block text-xs font-bold text-yellow-300 mb-1">Password</label>
+              <label className="block text-xs font-bold text-amber-300 mb-1">Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -103,7 +95,7 @@ export default function LoginPage({ onLogin, goToRegister }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 bg-[#05152B] text-white placeholder-blue-300/50 font-medium"
                 />
                 <button
                   type="button"
@@ -122,14 +114,14 @@ export default function LoginPage({ onLogin, goToRegister }) {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded text-yellow-400 focus:ring-yellow-400 border-blue-700 bg-[#05162D]"
+                  className="w-4 h-4 rounded text-amber-400 focus:ring-amber-400 border-blue-800 bg-[#05152B]"
                 />
                 <span>Remember me</span>
               </label>
               <a 
                 href="#forgot" 
                 onClick={(e) => { e.preventDefault(); alert("Password reset instructions sent to your email!"); }} 
-                className="text-yellow-400 font-extrabold hover:underline"
+                className="text-amber-400 font-bold hover:underline"
               >
                 Forgot Password?
               </a>
@@ -139,18 +131,18 @@ export default function LoginPage({ onLogin, goToRegister }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white font-extrabold rounded-xl shadow-xl transition-all text-xs mt-4 flex items-center justify-center space-x-2 border border-blue-400/40 disabled:opacity-50"
+              className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl shadow-lg transition-all text-xs mt-4 flex items-center justify-center space-x-2 disabled:opacity-50"
             >
               {loading ? <span>Signing in...</span> : <span>Login</span>}
             </button>
           </form>
 
           {/* Footer Link to Register */}
-          <div className="mt-6 pt-4 border-t border-blue-900/80 text-center text-xs text-blue-200 font-medium">
+          <div className="mt-6 pt-4 border-t border-blue-900/60 text-center text-xs text-blue-200 font-medium">
             Don't have an account?{' '}
             <button
               onClick={goToRegister}
-              className="text-yellow-400 font-black hover:underline focus:outline-none"
+              className="text-amber-400 font-black hover:underline focus:outline-none"
             >
               Register here
             </button>
@@ -160,11 +152,11 @@ export default function LoginPage({ onLogin, goToRegister }) {
       </div>
 
       {/* Official Federal Poly Oko Footer */}
-      <footer className="mt-8 text-center text-xs text-blue-200 font-medium relative z-10 space-y-1">
-        <p className="font-black text-yellow-300 text-sm tracking-wide">
+      <footer className="mt-8 text-center text-xs text-blue-300 font-medium space-y-1">
+        <p className="font-extrabold text-white text-sm">
           Developed & Designed by Samson Chibuikem
         </p>
-        <p className="text-[11px] text-blue-200 font-bold">
+        <p className="text-[11px] text-blue-300">
           © 2026 Federal Polytechnic Oko. All Rights Reserved.
         </p>
       </footer>
