@@ -48,16 +48,8 @@ export default function RegisterPage({ onRegister, goToLogin, goToHome }) {
       <div className="absolute -top-32 -left-32 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Top Bar with Back to Home Button */}
-      <div className="w-full max-w-md mx-auto relative z-10 flex items-center justify-between">
-        <button
-          onClick={goToHome}
-          className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-yellow-300 rounded-xl text-xs font-black transition-all border border-yellow-400/30"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Home</span>
-        </button>
-      </div>
+      {/* Top Spacer */}
+      <div></div>
 
       {/* Main Card Container */}
       <div className="w-full max-w-md mx-auto relative z-10 my-auto">
@@ -175,14 +167,24 @@ export default function RegisterPage({ onRegister, goToLogin, goToHome }) {
             </button>
           </form>
 
-          {/* Footer Link to Login */}
-          <div className="mt-5 pt-4 border-t border-blue-900/80 text-center text-xs text-blue-200 font-medium">
-            Already have an account?{' '}
+          {/* Footer Navigation Links: Login & Back to Home */}
+          <div className="mt-5 pt-4 border-t border-blue-900/80 flex items-center justify-between text-xs text-blue-200 font-medium">
+            <div>
+              Already have an account?{' '}
+              <button
+                onClick={goToLogin}
+                className="text-yellow-400 font-black hover:underline focus:outline-none"
+              >
+                Login here
+              </button>
+            </div>
+
             <button
-              onClick={goToLogin}
-              className="text-yellow-400 font-black hover:underline focus:outline-none"
+              onClick={goToHome}
+              className="inline-flex items-center space-x-1 text-cyan-300 hover:text-white font-bold transition-colors focus:outline-none"
             >
-              Login here
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Home</span>
             </button>
           </div>
 
