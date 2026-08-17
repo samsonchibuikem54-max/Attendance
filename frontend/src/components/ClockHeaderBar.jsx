@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Calendar, ShieldCheck } from 'lucide-react';
+import { Clock, Calendar } from 'lucide-react';
 
 export default function ClockHeaderBar() {
-  const [time, setTime] = useState(new Date(2026, 7, 17, 12, 1, 5));
+  const [time, setTime] = useState(new Date());
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTime(prev => new Date(prev.getTime() + 1000));
+      setTime(new Date());
     }, 1000);
     return () => clearInterval(timer);
   }, []);
@@ -28,11 +28,18 @@ export default function ClockHeaderBar() {
   hours = hours ? hours : 12; // 0 becomes 12
   const formattedHours = String(hours).padStart(2, '0');
 
+  // Timezone calculation
+  const timeZoneName = Intl.DateTimeFormat().resolvedOptions().timeZone || 'WAT';
+  const offsetMinutes = -time.getTimezoneOffset();
+  const offsetHours = Math.floor(Math.abs(offsetMinutes) / 60);
+  const offsetSign = offsetMinutes >= 0 ? '+' : '-';
+  const timeZoneString = `WAT (UTC${offsetSign}${offsetHours})`;
+
   return (
     <div className="bg-[#071933] text-white px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between text-xs font-semibold border-b border-[#0e2854] shadow-inner gap-2">
       {/* Left: Day & Full Date */}
       <div className="flex items-center space-x-2 text-blue-200">
-        <Calendar className="w-4 h-4 text-blue-400 flex-shrink-0" />
+        <Calendar className="w-4 h-4 text-amber-400 flex-shrink-0" />
         <span>
           <strong className="text-white font-extrabold">{dayName}</strong>, {dateNum} {monthName} {year}
         </span>
@@ -47,8 +54,8 @@ export default function ClockHeaderBar() {
         <span className="font-mono text-sm font-black text-white tracking-widest">
           {formattedHours}:{minutes}:{seconds} <span className="text-emerald-400 text-xs font-bold">{ampm}</span>
         </span>
-        <span className="text-[10px] text-gray-400 border-l border-blue-800 pl-2 hidden lg:inline">
-          WAT (UTC+1)
+        <span className="text-[10px] text-blue-200 border-l border-blue-800 pl-2 hidden lg:inline font-bold">
+          {timeZoneString}
         </span>
       </div>
     </div>
