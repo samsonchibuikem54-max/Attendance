@@ -3,27 +3,45 @@ import { Award, BookOpen, Search, Save, Download, CheckCircle, AlertTriangle, La
 import axios from 'axios';
 
 export default function GradebookPage() {
-  const [selectedCourse, setSelectedCourse] = useState('SWD311');
+  const [selectedCourse, setSelectedCourse] = useState('');
+  const [availableCourses, setAvailableCourses] = useState([]);
   const [gradebook, setGradebook] = useState([]);
   const [search, setSearch] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  const availableCourses = [
-    { code: 'SWD311', title: 'Software Engineering', level: 'HND1' },
-    { code: 'CSC401', title: 'Database Systems', level: 'HND2' },
-    { code: 'NCC314', title: 'Network & Communication', level: 'ND2' },
-    { code: 'MGT102', title: 'Mobile App Development', level: 'ND1' }
-  ];
+  // Fetch real available courses from API
+  useEffect(() => {
+    axios.get('/api/courses')
+      .then(res => {
+        if (res.data.courses && res.data.courses.length > 0) {
+          setAvailableCourses(res.data.courses);
+          setSelectedCourse(res.data.courses[0].code);
+        } else {
+          setAvailableCourses([]);
+          setSelectedCourse('');
+        }
+      })
+      .catch(() => {
+        setAvailableCourses([]);
+        setSelectedCourse('');
+      });
+  }, []);
 
   const fetchGrades = async () => {
+    if (!selectedCourse) {
+      setGradebook([]);
+      return;
+    }
     try {
       const res = await axios.get(`/api/grades?course=${selectedCourse}`);
       if (res.data.gradebook) {
         setGradebook(res.data.gradebook);
+      } else {
+        setGradebook([]);
       }
     } catch (err) {
-      console.warn("Using local gradebook data", err);
+      setGradebook([]);
     }
   };
 
@@ -37,7 +55,7 @@ export default function GradebookPage() {
       if (s.id === studentId) {
         const updated = { ...s, [field]: numVal };
         // Recalculate total & grade
-        const total = updated.attScore + updated.ca1 + updated.ca2 + updated.exam;
+        const total = (updated.attScore || 0) + (updated.ca1 || 0) + (updated.ca2 || 0) + (updated.exam || 0);
         let grade = 'F';
         if (total >= 75) grade = 'A';
         else if (total >= 70) grade = 'AB';
@@ -59,10 +77,10 @@ export default function GradebookPage() {
   };
 
   const handleSaveGrades = async () => {
+    if (!selectedCourse) return;
     setSaving(true);
     setSaveSuccess(false);
     try {
-      // Save all updated student marks to backend
       for (const student of gradebook) {
         await axios.patch(`/api/grades/${student.id}`, {
           courseCode: selectedCourse,
@@ -74,7 +92,6 @@ export default function GradebookPage() {
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
-      alert("Grades saved to database!");
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
     } finally {
@@ -83,10 +100,11 @@ export default function GradebookPage() {
   };
 
   const handleExportGradesCSV = () => {
+    if (!selectedCourse) return;
     const csvContent = "data:text/csv;charset=utf-8," 
       + `Federal Polytechnic Oko - Gradebook (${selectedCourse})\n`
       + "Name,Matric,Level,Attendance Score (10),CA1 Test (15),CA2 Quiz (15),Final Exam (60),Total (100),Grade,Status\n"
-      + gradebook.map(s => `"${s.name}","${s.matric}","${s.level}",${s.attScore},${s.ca1},${s.ca2},${s.exam},${s.total},"${s.grade}","${s.status}"`).join("\n");
+      + gradebook.map(s => `"${s.name}","${s.matric}","${s.level}",${s.attScore || 0},${s.ca1 || 0},${s.ca2 || 0},${s.exam || 0},${s.total || 0},"${s.grade || 'F'}","${s.status || 'FAIL'}"`).join("\n");
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
@@ -101,25 +119,25 @@ export default function GradebookPage() {
     s.matric.toLowerCase().includes(search.toLowerCase())
   );
 
-  const selectedCourseObj = availableCourses.find(c => c.code === selectedCourse) || availableCourses[0];
+  const selectedCourseObj = availableCourses.find(c => c.code === selectedCourse) || { code: '', level: 'HND1' };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-6 max-w-7xl mx-auto font-sans">
       
       {/* Page Header Bar */}
-      <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
           <div className="p-3 bg-[#003399] text-white rounded-xl shadow-md">
-            <Award className="w-6 h-6 text-yellow-300" />
+            <Award className="w-6 h-6 text-amber-300" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="text-xl font-extrabold text-gray-900">Student Gradebook & Mark Recording</h2>
-              <span className="px-2.5 py-0.5 bg-yellow-100 text-yellow-900 text-xs font-black rounded-full border border-yellow-300">
+              <h2 className="text-xl font-extrabold text-slate-900">Student Gradebook & Mark Recording</h2>
+              <span className="px-2.5 py-0.5 bg-amber-100 text-amber-900 text-xs font-black rounded-full border border-amber-300">
                 Official Results Sheet
               </span>
             </div>
-            <p className="text-xs text-gray-500 font-medium">
+            <p className="text-xs text-slate-500 font-medium">
               Record CA tests, quizzes, attendance marks & final exam scores for your assigned courses
             </p>
           </div>
@@ -129,8 +147,8 @@ export default function GradebookPage() {
         <div className="flex items-center space-x-2 self-start md:self-auto">
           <button
             onClick={handleSaveGrades}
-            disabled={saving}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow transition-all disabled:opacity-50"
+            disabled={saving || !selectedCourse}
+            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow transition-all disabled:opacity-40"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving...' : 'Save All Marks'}</span>
@@ -138,7 +156,8 @@ export default function GradebookPage() {
 
           <button
             onClick={handleExportGradesCSV}
-            className="px-4 py-2 bg-[#071933] hover:bg-[#0d2850] text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow transition-all"
+            disabled={!selectedCourse}
+            className="px-4 py-2 bg-[#071933] hover:bg-[#0d2850] text-white font-bold rounded-xl text-xs flex items-center space-x-1.5 shadow transition-all disabled:opacity-40"
           >
             <Download className="w-4 h-4" />
             <span>Export Gradebook</span>
@@ -153,59 +172,67 @@ export default function GradebookPage() {
         </div>
       )}
 
-      {/* Multi-Course Workload Quick Selector */}
-      <div className="bg-white rounded-2xl p-4 border border-gray-200 shadow-sm space-y-2">
-        <span className="text-[11px] font-extrabold text-gray-500 uppercase tracking-wider block">
-          MR IB's Teaching Workload — Select Course to Record Marks:
+      {/* Dynamic Workload Selector */}
+      <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm space-y-2">
+        <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider block">
+          Select Course to Record Marks:
         </span>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {availableCourses.map((crs) => {
-            const isSelected = selectedCourse === crs.code;
-            return (
-              <button
-                key={crs.code}
-                onClick={() => setSelectedCourse(crs.code)}
-                className={`p-3 rounded-xl border text-left transition-all ${
-                  isSelected
-                    ? 'bg-[#003399] text-white border-[#003399] shadow-md ring-2 ring-blue-300'
-                    : 'bg-gray-50 hover:bg-blue-50/50 text-gray-800 border-gray-200'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className={`font-black text-xs ${isSelected ? 'text-yellow-300' : 'text-[#003399]'}`}>
-                    {crs.code}
-                  </span>
-                  <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
-                    isSelected ? 'bg-white/20 text-white' : 'bg-blue-100 text-blue-900'
-                  }`}>
-                    {crs.level}
-                  </span>
-                </div>
-                <p className="text-[11px] font-bold truncate mt-1">{crs.title}</p>
-              </button>
-            );
-          })}
-        </div>
+
+        {availableCourses.length > 0 ? (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {availableCourses.map((crs) => {
+              const isSelected = selectedCourse === crs.code;
+              return (
+                <button
+                  key={crs.code}
+                  onClick={() => setSelectedCourse(crs.code)}
+                  className={`p-3 rounded-xl border text-left transition-all ${
+                    isSelected
+                      ? 'bg-[#003399] text-white border-[#003399] shadow-md ring-2 ring-blue-300'
+                      : 'bg-slate-50 hover:bg-blue-50/50 text-slate-800 border-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className={`font-black text-xs ${isSelected ? 'text-amber-300' : 'text-[#003399]'}`}>
+                      {crs.code}
+                    </span>
+                    <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-blue-100 text-blue-900'
+                    }`}>
+                      {crs.level || 'HND1'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] font-bold truncate mt-1">{crs.title}</p>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-500 font-medium">
+            No courses available yet. Create a course via the Dashboard to start entering student marks.
+          </div>
+        )}
       </div>
 
       {/* Gradebook Table */}
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden space-y-3">
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden space-y-3">
         
         {/* Table Search & Title Header */}
-        <div className="p-4 border-b border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:max-w-md">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
               type="text"
               value={search}
+              disabled={!selectedCourse}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Search ${selectedCourse} (${selectedCourseObj.level}) students by name or matric...`}
-              className="w-full pl-9 pr-4 py-2 text-xs border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+              placeholder={selectedCourse ? `Search ${selectedCourse} students by name or matric...` : 'No course selected...'}
+              className="w-full pl-9 pr-4 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50"
             />
           </div>
 
-          <div className="text-xs font-semibold text-gray-600">
-            Active Grade Sheet: <span className="font-extrabold text-[#003399]">{selectedCourse} ({selectedCourseObj.level})</span>
+          <div className="text-xs font-semibold text-slate-600">
+            Active Grade Sheet: <span className="font-extrabold text-[#003399]">{selectedCourse || 'None'}</span>
           </div>
         </div>
 
@@ -226,16 +253,16 @@ export default function GradebookPage() {
                 <th className="py-3 px-4 text-center">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-xs font-semibold text-gray-800">
+            <tbody className="divide-y divide-slate-100 text-xs font-semibold text-slate-800 bg-white">
               {filteredGradebook.map((student, index) => (
-                <tr key={student.id} className="hover:bg-gray-50/80 transition-colors">
-                  <td className="py-3.5 px-4 text-gray-500">{index + 1}</td>
-                  <td className="py-3.5 px-4 font-extrabold text-gray-900">{student.name}</td>
-                  <td className="py-3.5 px-4 text-gray-600 font-mono font-bold">{student.matric}</td>
+                <tr key={student.id} className="hover:bg-slate-50 transition-colors">
+                  <td className="py-3.5 px-4 text-slate-500">{index + 1}</td>
+                  <td className="py-3.5 px-4 font-extrabold text-slate-900">{student.name}</td>
+                  <td className="py-3.5 px-4 text-slate-600 font-mono font-bold">{student.matric}</td>
                   
-                  {/* Attendance Score (Auto calculated from attendance rate) */}
+                  {/* Attendance Score */}
                   <td className="py-3.5 px-4 text-center font-bold text-blue-700 bg-blue-50/30">
-                    {student.attScore} / 10
+                    {student.attScore || 0} / 10
                   </td>
 
                   {/* CA 1 Test Score Input */}
@@ -244,9 +271,9 @@ export default function GradebookPage() {
                       type="number"
                       min="0"
                       max="15"
-                      value={student.ca1}
+                      value={student.ca1 || 0}
                       onChange={(e) => handleScoreChange(student.id, 'ca1', e.target.value)}
-                      className="w-14 text-center py-1 px-1 border border-gray-300 rounded-lg text-xs font-black text-gray-900 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                      className="w-14 text-center py-1 px-1 border border-slate-300 rounded-lg text-xs font-black text-slate-900 focus:ring-2 focus:ring-blue-600 focus:outline-none"
                     />
                   </td>
 
@@ -256,9 +283,9 @@ export default function GradebookPage() {
                       type="number"
                       min="0"
                       max="15"
-                      value={student.ca2}
+                      value={student.ca2 || 0}
                       onChange={(e) => handleScoreChange(student.id, 'ca2', e.target.value)}
-                      className="w-14 text-center py-1 px-1 border border-gray-300 rounded-lg text-xs font-black text-gray-900 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                      className="w-14 text-center py-1 px-1 border border-slate-300 rounded-lg text-xs font-black text-slate-900 focus:ring-2 focus:ring-blue-600 focus:outline-none"
                     />
                   </td>
 
@@ -268,15 +295,15 @@ export default function GradebookPage() {
                       type="number"
                       min="0"
                       max="60"
-                      value={student.exam}
+                      value={student.exam || 0}
                       onChange={(e) => handleScoreChange(student.id, 'exam', e.target.value)}
-                      className="w-16 text-center py-1 px-1 border border-gray-300 rounded-lg text-xs font-black text-gray-900 focus:ring-2 focus:ring-blue-600 focus:outline-none bg-yellow-50/50"
+                      className="w-16 text-center py-1 px-1 border border-slate-300 rounded-lg text-xs font-black text-slate-900 focus:ring-2 focus:ring-blue-600 focus:outline-none bg-amber-50/40"
                     />
                   </td>
 
                   {/* Total Score */}
                   <td className="py-3.5 px-4 text-center font-black text-sm text-[#003399]">
-                    {student.total}
+                    {student.total || 0}
                   </td>
 
                   {/* Grade Badge */}
@@ -285,9 +312,9 @@ export default function GradebookPage() {
                       student.grade === 'A' ? 'bg-emerald-600 text-white' :
                       student.grade === 'AB' || student.grade === 'B' ? 'bg-blue-600 text-white' :
                       student.grade === 'BC' || student.grade === 'C' ? 'bg-indigo-600 text-white' :
-                      student.grade === 'CD' || student.grade === 'D' ? 'bg-amber-500 text-white' : 'bg-red-600 text-white'
+                      student.grade === 'CD' || student.grade === 'D' ? 'bg-amber-500 text-white' : 'bg-rose-600 text-white'
                     }`}>
-                      {student.grade}
+                      {student.grade || 'F'}
                     </span>
                   </td>
 
@@ -296,13 +323,31 @@ export default function GradebookPage() {
                     <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black ${
                       student.status === 'PASS' 
                         ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                        : 'bg-red-100 text-red-800 border border-red-300'
+                        : 'bg-rose-100 text-rose-800 border border-rose-300'
                     }`}>
-                      {student.status}
+                      {student.status || 'FAIL'}
                     </span>
                   </td>
                 </tr>
               ))}
+
+              {filteredGradebook.length === 0 && (
+                <tr>
+                  <td colSpan="10" className="py-12 text-center text-slate-400 italic font-medium bg-white">
+                    {selectedCourse ? (
+                      <div>
+                        <p className="text-sm font-bold text-slate-700 not-italic">No students found for {selectedCourse}.</p>
+                        <p className="text-xs text-slate-400 mt-1">Add students via the Dashboard to record their test & exam scores.</p>
+                      </div>
+                    ) : (
+                      <div>
+                        <p className="text-sm font-bold text-slate-700 not-italic">No course selected.</p>
+                        <p className="text-xs text-slate-400 mt-1">Create a course on your Dashboard to open its gradebook sheet.</p>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
