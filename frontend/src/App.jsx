@@ -128,41 +128,41 @@ export default function App() {
     }
 
     return (
-      <div className="flex h-screen w-screen overflow-hidden bg-gradient-to-br from-[#051329] via-[#071933] to-[#0D284D]">
-        <Sidebar
-          activeTab={adminActiveTab}
-          setActiveTab={setAdminActiveTab}
+      <div className="flex h-screen w-screen overflow-hidden bg-[#EEF2F6]">
+      <Sidebar
+        activeTab={adminActiveTab}
+        setActiveTab={setAdminActiveTab}
+        onLogout={() => setAdminAuthState('login')}
+        isMobileMenuOpen={isMobileMenuOpen}
+        setIsMobileMenuOpen={setIsMobileMenuOpen}
+        isAdminPortal={true}
+      />
+
+      <div className="flex-1 flex flex-col h-full overflow-hidden w-full">
+        <Header 
+          title={adminPageTitle} 
+          lecturer={adminUser}
+          onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          onNavigateTab={(tab) => setAdminActiveTab(tab)}
           onLogout={() => setAdminAuthState('login')}
-          isMobileMenuOpen={isMobileMenuOpen}
-          setIsMobileMenuOpen={setIsMobileMenuOpen}
-          isAdminPortal={true}
         />
 
-        <div className="flex-1 flex flex-col h-full overflow-hidden w-full">
-          <Header 
-            title={adminPageTitle} 
-            lecturer={adminUser}
-            onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            onNavigateTab={(tab) => setAdminActiveTab(tab)}
-            onLogout={() => setAdminAuthState('login')}
-          />
+        <ClockHeaderBar />
 
-          <ClockHeaderBar />
+        <main className="flex-1 overflow-y-auto bg-[#EEF2F6] pb-10 p-3 sm:p-6 flex flex-col justify-between">
+          <div className="flex-1">
+            {adminContent}
+          </div>
 
-          <main className="flex-1 overflow-y-auto bg-[#F4F6F9] pb-10 p-3 sm:p-6 flex flex-col justify-between">
-            <div className="flex-1">
-              {adminContent}
-            </div>
-
-            <footer className="mt-10 pt-4 border-t border-gray-200/80 text-center text-xs text-gray-500 font-medium space-y-1">
-              <p className="font-bold text-gray-700">
-                Developed & Designed by samzzy.dev © 2026 Federal Polytechnic Oko. All Rights Reserved.
-              </p>
-              <p className="text-[11px] text-gray-400">
-                HOD & System Administrator Control Portal
-              </p>
-            </footer>
-          </main>
+          <footer className="mt-10 pt-4 border-t border-slate-300/80 text-center text-xs text-slate-500 font-medium space-y-1">
+            <p className="font-bold text-slate-700">
+              Developed & Designed by samzzy.dev © 2026 Federal Polytechnic Oko. All Rights Reserved.
+            </p>
+            <p className="text-[11px] text-slate-400">
+              HOD & System Administrator Control Portal
+            </p>
+          </footer>
+        </main>
         </div>
       </div>
     );
@@ -243,7 +243,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-gradient-to-br from-[#051329] via-[#071933] to-[#0D284D]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#F3F6FA]">
       <Sidebar
         activeTab={lecturerActiveTab}
         setActiveTab={setLecturerActiveTab}
@@ -264,17 +264,17 @@ export default function App() {
 
         <ClockHeaderBar />
 
-        <main className="flex-1 overflow-y-auto bg-[#071933]/40 pb-10 p-3 sm:p-6 flex flex-col justify-between">
+        <main className="flex-1 overflow-y-auto bg-[#F3F6FA] pb-10 p-3 sm:p-6 flex flex-col justify-between">
           <div className="flex-1">
             {lecturerContent}
           </div>
 
-          <footer className="mt-10 pt-4 border-t border-blue-900/60 text-center text-xs text-blue-200 font-medium space-y-1">
-            <p className="font-black text-amber-300 text-sm tracking-wide">
-              Developed & Designed by samzzy.dev
+          <footer className="mt-10 pt-4 border-t border-slate-300/80 text-center text-xs text-slate-500 font-medium space-y-1">
+            <p className="font-bold text-slate-700">
+              Developed & Designed by samzzy.dev © 2026 Federal Polytechnic Oko. All Rights Reserved.
             </p>
-            <p className="text-[11px] text-blue-200 font-bold">
-              © 2026 Federal Polytechnic Oko. All Rights Reserved.
+            <p className="text-[11px] text-slate-400">
+              Fed Poly Oko Portal For Online Class Attendance Checking & Lecturer Management System
             </p>
           </footer>
         </main>
