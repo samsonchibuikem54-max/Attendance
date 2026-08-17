@@ -17,7 +17,6 @@ import {
   BookOpen,
   X,
   GraduationCap,
-  Sparkles,
   Building2,
   FolderPlus
 } from 'lucide-react';
@@ -232,36 +231,34 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-6">
       
-      {/* Dynamic Header Banner */}
-      <div className="bg-gradient-to-r from-[#071933] via-[#0D284D] to-[#003399] text-white rounded-3xl p-6 shadow-2xl border border-blue-800/80 relative overflow-hidden">
+      {/* 1. Elegant Deep Navy Header Banner */}
+      <div className="bg-[#071933] text-white rounded-2xl p-6 shadow-md border border-blue-900/60 relative overflow-hidden">
         
-        <div className="absolute -top-10 -right-10 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           
           {/* Left: Active Course Identity */}
           <div className="flex items-start space-x-4">
-            <div className="p-4 bg-gradient-to-br from-yellow-400 to-amber-500 text-blue-950 rounded-2xl shadow-lg flex-shrink-0">
-              <BookOpen className="w-8 h-8 font-black" />
+            <div className="p-3.5 bg-amber-500 text-blue-950 rounded-xl shadow flex-shrink-0">
+              <BookOpen className="w-7 h-7 font-black" />
             </div>
             <div>
               {availableCourses.length > 0 ? (
                 <>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white drop-shadow-sm">
+                    <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
                       {courseInfo.courseCode || selectedCourse} — {courseInfo.courseTitle || 'Course Management'}
                     </h1>
-                    <span className="px-3 py-1 bg-gradient-to-r from-amber-400 to-yellow-500 text-blue-950 text-xs font-black rounded-full shadow-md border border-yellow-300">
+                    <span className="px-2.5 py-0.5 bg-amber-400 text-blue-950 text-xs font-extrabold rounded-full border border-amber-300">
                       Level: {selectedLevel}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-blue-100 font-semibold mt-2.5">
-                    <span className="flex items-center space-x-1.5 bg-white/10 px-2.5 py-1 rounded-lg backdrop-blur-xs">
-                      <GraduationCap className="w-4 h-4 text-yellow-300" />
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-blue-100 font-medium mt-2">
+                    <span className="flex items-center space-x-1.5 bg-white/10 px-2.5 py-1 rounded-lg">
+                      <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
                       <span>Lecturer: <strong className="text-white">{courseInfo.lecturer}</strong></span>
                     </span>
-                    <span className="flex items-center space-x-1.5 bg-white/10 px-2.5 py-1 rounded-lg backdrop-blur-xs">
+                    <span className="flex items-center space-x-1.5 bg-white/10 px-2.5 py-1 rounded-lg">
                       <Building2 className="w-3.5 h-3.5 text-cyan-300" />
                       <span>Dept: <strong className="text-white">{selectedDepartment}</strong></span>
                     </span>
@@ -269,11 +266,11 @@ export default function DashboardPage() {
                 </>
               ) : (
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
                     Welcome to Federal Poly Oko Attendance Portal
                   </h1>
                   <p className="text-xs text-blue-200 mt-1 font-medium">
-                    No courses created yet. Click "+ Add New Course" below to kickstart your class roster!
+                    No courses created yet. Click "+ Add New Course" to kickstart your class roster!
                   </p>
                 </div>
               )}
@@ -284,15 +281,15 @@ export default function DashboardPage() {
           <div className="flex items-center space-x-3">
             
             {availableCourses.length > 0 && (
-              <div className="bg-[#07172C]/80 backdrop-blur-md p-3 rounded-2xl border border-blue-700/60 flex flex-wrap items-center gap-3">
+              <div className="bg-[#05152B] p-2.5 rounded-xl border border-blue-800/80 flex flex-wrap items-center gap-2.5">
                 
                 {/* Course Selector */}
-                <div className="space-y-1">
-                  <label className="block text-[10px] font-black text-yellow-300 uppercase tracking-wider">Select Course</label>
+                <div className="space-y-0.5">
+                  <label className="block text-[9px] font-bold text-amber-300 uppercase tracking-wider">Select Course</label>
                   <select
                     value={selectedCourse}
                     onChange={(e) => handleCourseChange(e.target.value)}
-                    className="px-3 py-1.5 bg-[#0d2342] border border-blue-500/50 rounded-xl text-xs font-black text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                    className="px-2.5 py-1 bg-[#091F3C] border border-blue-700/60 rounded-lg text-xs font-bold text-white focus:outline-none focus:ring-1 focus:ring-amber-400"
                   >
                     {availableCourses.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -303,12 +300,12 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Level Selector */}
-                <div className="space-y-1">
-                  <label className="block text-[10px] font-black text-yellow-300 uppercase tracking-wider">Academic Level</label>
+                <div className="space-y-0.5">
+                  <label className="block text-[9px] font-bold text-amber-300 uppercase tracking-wider">Level</label>
                   <select
                     value={selectedLevel}
                     onChange={(e) => { setSelectedLevel(e.target.value); setPage(1); }}
-                    className="px-3 py-1.5 bg-[#0d2342] border border-blue-500/50 rounded-xl text-xs font-black text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                    className="px-2.5 py-1 bg-[#091F3C] border border-blue-700/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-400"
                   >
                     <option value="ND1">ND1</option>
                     <option value="ND2">ND2</option>
@@ -322,7 +319,7 @@ export default function DashboardPage() {
 
             <button
               onClick={() => setShowAddCourseModal(true)}
-              className="px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-blue-950 font-black text-xs rounded-2xl shadow-lg transition-all flex items-center space-x-1.5"
+              className="px-4 py-2.5 bg-amber-400 hover:bg-amber-500 text-blue-950 font-black text-xs rounded-xl shadow-md transition-all flex items-center space-x-1.5"
             >
               <FolderPlus className="w-4 h-4" />
               <span>+ Add New Course</span>
@@ -333,73 +330,70 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* 2. Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* 2. Refined Elegant Smoke-White Metric Cards (Soft Accents, No Loud Colors) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <div className="bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-5 rounded-3xl shadow-lg border border-blue-400/40 relative overflow-hidden">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs font-black text-blue-200 uppercase tracking-wider">Enrolled Students</p>
-              <h3 className="text-3xl font-black text-white mt-1.5">{stats.totalStudents}</h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center font-bold">
-              <Users className="w-6 h-6" />
-            </div>
+        {/* Total Enrolled Card */}
+        <div className="bg-[#EAEFF5] border border-slate-300/80 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">Enrolled Students</p>
+            <h3 className="text-2xl font-black text-slate-900 mt-1">{stats.totalStudents}</h3>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center font-bold">
+            <Users className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-5 rounded-3xl shadow-lg border border-emerald-400/40 relative overflow-hidden">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs font-black text-emerald-100 uppercase tracking-wider">Present Today</p>
-              <h3 className="text-3xl font-black text-white mt-1.5">{stats.present}</h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center font-bold">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
+        {/* Present Today Card */}
+        <div className="bg-[#EAEFF5] border border-slate-300/80 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">Present Today</p>
+            <h3 className="text-2xl font-black text-slate-900 mt-1">{stats.present}</h3>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+            <CheckCircle2 className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-rose-500 to-[#C5221F] text-white p-5 rounded-3xl shadow-lg border border-red-400/40 relative overflow-hidden">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs font-black text-rose-100 uppercase tracking-wider">Absent Today</p>
-              <h3 className="text-3xl font-black text-white mt-1.5">{stats.absent}</h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center font-bold">
-              <UserX className="w-6 h-6" />
-            </div>
+        {/* Absent Today Card */}
+        <div className="bg-[#EAEFF5] border border-slate-300/80 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">Absent Today</p>
+            <h3 className="text-2xl font-black text-slate-900 mt-1">{stats.absent}</h3>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-bold">
+            <UserX className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-purple-600 to-indigo-800 text-white p-5 rounded-3xl shadow-lg border border-purple-400/40 relative overflow-hidden">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-xs font-black text-purple-200 uppercase tracking-wider">Attendance Rate</p>
-              <h3 className="text-3xl font-black text-yellow-300 mt-1.5">{stats.attendanceRate}%</h3>
-            </div>
-            <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center font-bold">
-              <Percent className="w-6 h-6" />
-            </div>
+        {/* Attendance Rate Card */}
+        <div className="bg-[#EAEFF5] border border-slate-300/80 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">Attendance Rate</p>
+            <h3 className="text-2xl font-black text-[#003399] mt-1">{stats.attendanceRate}%</h3>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-bold">
+            <Percent className="w-5 h-5" />
           </div>
         </div>
 
       </div>
 
-      {/* 3. Action Toolbar & Student Roster Sheet */}
-      <div className="bg-white rounded-3xl border border-gray-200/80 shadow-lg overflow-hidden space-y-3">
+      {/* 3. Smoke-White Toolbar & Student Roster Table Sheet */}
+      <div className="bg-[#EAEFF5] border border-slate-300/80 rounded-2xl shadow-sm overflow-hidden space-y-3">
         
-        <div className="p-4 bg-gradient-to-r from-blue-50/80 via-indigo-50/40 to-white border-b border-blue-100 flex flex-col md:flex-row items-center justify-between gap-4">
+        {/* Action Toolbar Header */}
+        <div className="p-4 bg-slate-200/60 border-b border-slate-300/80 flex flex-col md:flex-row items-center justify-between gap-4">
           
           <div className="relative w-full md:max-w-md">
-            <Search className="w-4 h-4 text-blue-600 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-2.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               disabled={!selectedCourse}
               placeholder={selectedCourse ? `Search ${selectedCourse} students...` : 'Create a course to search students...'}
-              className="w-full pl-10 pr-4 py-2 text-xs border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white font-semibold text-gray-900"
+              className="w-full pl-9 pr-4 py-1.5 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 bg-white font-semibold text-slate-900"
             />
           </div>
 
@@ -407,16 +401,16 @@ export default function DashboardPage() {
             <button
               onClick={() => setShowAddStudentModal(true)}
               disabled={!selectedCourse}
-              className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-black rounded-xl text-xs flex items-center space-x-1.5 shadow-md transition-all disabled:opacity-40"
+              className="px-3.5 py-1.5 bg-[#003399] hover:bg-blue-800 text-white font-bold rounded-xl text-xs flex items-center space-x-1 shadow-xs disabled:opacity-40"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-3.5 h-3.5" />
               <span>Add Student</span>
             </button>
 
             <button
               onClick={handleMarkAllPresent}
               disabled={!selectedCourse}
-              className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs flex items-center space-x-1 shadow-sm disabled:opacity-40"
+              className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs flex items-center space-x-1 shadow-xs disabled:opacity-40"
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Mark All Present</span>
@@ -425,7 +419,7 @@ export default function DashboardPage() {
             <button
               onClick={handleClearAttendance}
               disabled={!selectedCourse}
-              className="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-xs flex items-center space-x-1 shadow-sm disabled:opacity-40"
+              className="px-3.5 py-1.5 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded-xl text-xs flex items-center space-x-1 shadow-xs disabled:opacity-40"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Clear</span>
@@ -434,8 +428,8 @@ export default function DashboardPage() {
             <button
               onClick={handleToggleLock}
               disabled={!selectedCourse}
-              className={`px-3.5 py-2 font-black rounded-xl text-xs flex items-center space-x-1 transition-all shadow-sm disabled:opacity-40 ${
-                courseInfo.isLocked ? 'bg-rose-600 text-white' : 'bg-slate-700 hover:bg-slate-800 text-white'
+              className={`px-3.5 py-1.5 font-bold rounded-xl text-xs flex items-center space-x-1 transition-all shadow-xs disabled:opacity-40 ${
+                courseInfo.isLocked ? 'bg-rose-700 text-white' : 'bg-slate-700 hover:bg-slate-800 text-white'
               }`}
             >
               {courseInfo.isLocked ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
@@ -445,7 +439,7 @@ export default function DashboardPage() {
             <button
               onClick={handleExportCSV}
               disabled={!selectedCourse}
-              className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl text-xs flex items-center space-x-1 shadow-sm disabled:opacity-40"
+              className="px-3.5 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-xl text-xs flex items-center space-x-1 shadow-xs disabled:opacity-40"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -458,55 +452,55 @@ export default function DashboardPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gradient-to-r from-[#071933] to-[#0d2850] text-white text-xs font-extrabold uppercase tracking-wider">
-                <th className="py-3.5 px-4">#</th>
-                <th className="py-3.5 px-4">Student Name</th>
-                <th className="py-3.5 px-4">Matric Number</th>
-                <th className="py-3.5 px-4">Level & Department</th>
-                <th className="py-3.5 px-4">Attendance Status</th>
-                <th className="py-3.5 px-4">Turnout %</th>
-                <th className="py-3.5 px-4 text-center">Toggle</th>
-                <th className="py-3.5 px-4 text-center">Delete</th>
+              <tr className="bg-[#071933] text-white text-xs font-extrabold uppercase tracking-wider">
+                <th className="py-3 px-4">#</th>
+                <th className="py-3 px-4">Student Name</th>
+                <th className="py-3 px-4">Matric Number</th>
+                <th className="py-3 px-4">Level & Department</th>
+                <th className="py-3 px-4">Attendance Status</th>
+                <th className="py-3 px-4">Turnout %</th>
+                <th className="py-3 px-4 text-center">Toggle</th>
+                <th className="py-3 px-4 text-center">Delete</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-xs font-semibold text-gray-800">
+            <tbody className="divide-y divide-slate-200 text-xs font-semibold text-slate-800 bg-white">
               {students.map((student, index) => {
                 const isPresent = student.status === 'Present';
                 return (
-                  <tr key={student.id} className="hover:bg-blue-50/40 transition-colors">
-                    <td className="py-3.5 px-4 text-gray-500">{(page - 1) * 5 + index + 1}</td>
-                    <td className="py-3.5 px-4 font-black text-gray-900">{student.name}</td>
-                    <td className="py-3.5 px-4 text-blue-900 font-mono font-bold">{student.matric}</td>
-                    <td className="py-3.5 px-4">
-                      <span className="inline-block px-2.5 py-0.5 bg-blue-600 text-white text-[10px] font-black rounded-lg">
+                  <tr key={student.id} className="hover:bg-slate-50 transition-colors">
+                    <td className="py-3 px-4 text-slate-500">{(page - 1) * 5 + index + 1}</td>
+                    <td className="py-3 px-4 font-black text-slate-900">{student.name}</td>
+                    <td className="py-3 px-4 text-blue-900 font-mono font-bold">{student.matric}</td>
+                    <td className="py-3 px-4">
+                      <span className="inline-block px-2 py-0.5 bg-slate-200 text-slate-800 text-[10px] font-bold rounded">
                         {student.level || selectedLevel} ({student.department || selectedDepartment})
                       </span>
                     </td>
-                    <td className="py-3.5 px-4">
-                      <span className={`inline-block px-3 py-1 rounded-full text-[11px] font-black shadow-xs ${
-                        isPresent ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+                    <td className="py-3 px-4">
+                      <span className={`inline-block px-2.5 py-0.5 rounded text-[11px] font-extrabold ${
+                        isPresent ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-100 text-rose-800 border border-rose-300'
                       }`}>
                         {student.status}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 font-extrabold text-gray-700">{student.attendanceRate}%</td>
+                    <td className="py-3 px-4 font-bold text-slate-700">{student.attendanceRate}%</td>
                     
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => handleToggleAttendance(student.id)}
                         disabled={courseInfo.isLocked}
-                        className={`px-3 py-1 rounded-lg border text-xs font-black transition-all ${
-                          isPresent ? 'bg-emerald-50 border-emerald-400 text-emerald-700 hover:bg-emerald-100' : 'bg-rose-50 border-rose-400 text-rose-700 hover:bg-rose-100'
+                        className={`px-2.5 py-1 rounded text-xs font-bold transition-all border ${
+                          isPresent ? 'bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-100' : 'bg-rose-50 border-rose-300 text-rose-700 hover:bg-rose-100'
                         }`}
                       >
                         Toggle
                       </button>
                     </td>
 
-                    <td className="py-3.5 px-4 text-center">
+                    <td className="py-3 px-4 text-center">
                       <button
                         onClick={() => handleDeleteStudent(student.id)}
-                        className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg"
+                        className="p-1 text-slate-400 hover:text-rose-600 rounded"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -517,16 +511,16 @@ export default function DashboardPage() {
 
               {students.length === 0 && (
                 <tr>
-                  <td colSpan="8" className="py-12 text-center text-gray-400 italic font-medium">
+                  <td colSpan="8" className="py-10 text-center text-slate-500 italic font-medium bg-white">
                     {selectedCourse ? (
                       <div>
-                        <p className="text-sm font-bold text-gray-600 not-italic">No students added to {selectedCourse} roster yet.</p>
-                        <p className="text-xs text-gray-400 mt-1">Click "+ Add Student" above to enroll students into this class.</p>
+                        <p className="text-xs font-bold text-slate-700 not-italic">No students added to {selectedCourse} roster yet.</p>
+                        <p className="text-[11px] text-slate-400 mt-0.5">Click "+ Add Student" above to enroll students into this class.</p>
                       </div>
                     ) : (
                       <div>
-                        <p className="text-sm font-bold text-gray-600 not-italic">Welcome to your new Attendance System!</p>
-                        <p className="text-xs text-gray-400 mt-1">Click "+ Add New Course" at the top right to create your first class.</p>
+                        <p className="text-xs font-bold text-slate-700 not-italic">Welcome to your new Attendance System!</p>
+                        <p className="text-[11px] text-slate-400 mt-0.5">Click "+ Add New Course" at the top right to create your first class.</p>
                       </div>
                     )}
                   </td>
@@ -537,7 +531,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Pagination Footer */}
-        <div className="p-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-600 gap-3">
+        <div className="p-3 border-t border-slate-300/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-2 bg-slate-200/40">
           <div>
             Showing <span className="font-bold">{totalStudentsCount > 0 ? (page - 1) * 5 + 1 : 0}</span> to <span className="font-bold">{Math.min(page * 5, totalStudentsCount)}</span> of <span className="font-bold">{totalStudentsCount}</span> enrolled students
           </div>
@@ -546,7 +540,7 @@ export default function DashboardPage() {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="p-1.5 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-30"
+              className="p-1 border border-slate-300 rounded bg-white hover:bg-slate-100 disabled:opacity-30"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -555,8 +549,8 @@ export default function DashboardPage() {
               <button
                 key={i + 1}
                 onClick={() => setPage(i + 1)}
-                className={`w-7 h-7 font-black rounded-lg flex items-center justify-center transition-all ${
-                  page === (i + 1) ? 'bg-blue-600 text-white shadow-md' : 'text-gray-700 hover:bg-gray-100 border border-gray-200'
+                className={`w-6 h-6 text-xs font-bold rounded flex items-center justify-center transition-all ${
+                  page === (i + 1) ? 'bg-[#003399] text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-300'
                 }`}
               >
                 {i + 1}
@@ -566,7 +560,7 @@ export default function DashboardPage() {
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="p-1.5 border border-gray-300 rounded-lg hover:bg-gray-100 disabled:opacity-30"
+              className="p-1 border border-slate-300 rounded bg-white hover:bg-slate-100 disabled:opacity-30"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -578,48 +572,48 @@ export default function DashboardPage() {
       {/* Add New Course Modal */}
       {showAddCourseModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 border border-gray-100">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h3 className="text-base font-extrabold text-[#071933]">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl space-y-4 border border-slate-200">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-sm font-extrabold text-[#071933]">
                 Create New Course
               </h3>
-              <button onClick={() => setShowAddCourseModal(false)} className="text-gray-400 hover:text-gray-600">
+              <button onClick={() => setShowAddCourseModal(false)} className="text-slate-400 hover:text-slate-600">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateCourseSubmit} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Course Code</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Course Code</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. COM312"
                   value={newCode}
                   onChange={(e) => setNewCode(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399]"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003399]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Course Title</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Course Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Object-Oriented Programming"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399]"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003399]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Academic Level</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Academic Level</label>
                   <select
                     value={newLevel}
                     onChange={(e) => setNewLevel(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl font-bold bg-gray-50/50"
+                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg font-bold bg-slate-50"
                   >
                     <option value="ND1">ND1</option>
                     <option value="ND2">ND2</option>
@@ -629,11 +623,11 @@ export default function DashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 mb-1">Semester</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">Semester</label>
                   <select
                     value={newSemester}
                     onChange={(e) => setNewSemester(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl font-bold bg-gray-50/50"
+                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg font-bold bg-slate-50"
                   >
                     <option value="1st Semester">1st Semester</option>
                     <option value="2nd Semester">2nd Semester</option>
@@ -642,28 +636,28 @@ export default function DashboardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Department Allocation</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Department Allocation</label>
                 <select
                   value={newDepartment}
                   onChange={(e) => setNewDepartment(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl font-bold bg-blue-50/50 text-[#003399]"
+                  className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg font-bold bg-blue-50 text-[#003399]"
                 >
                   <option value="Software Department">Software Department</option>
                   <option value="Networking Department">Networking Department</option>
                 </select>
               </div>
 
-              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-gray-100">
+              <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setShowAddCourseModal(false)}
-                  className="px-4 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100 rounded-xl"
+                  className="px-3.5 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#003399] hover:bg-[#002673] text-white text-xs font-bold rounded-xl shadow-sm"
+                  className="px-4 py-1.5 bg-[#003399] hover:bg-[#002673] text-white text-xs font-bold rounded-lg shadow-xs"
                 >
                   Save Course
                 </button>
@@ -676,52 +670,52 @@ export default function DashboardPage() {
       {/* Add Student Modal */}
       {showAddStudentModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 border border-gray-100 animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <h3 className="text-base font-extrabold text-[#071933]">
+          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl space-y-4 border border-slate-200">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-sm font-extrabold text-[#071933]">
                 Add Student to {selectedCourse} Roster
               </h3>
-              <button onClick={() => setShowAddStudentModal(false)} className="text-gray-400 hover:text-gray-600">
+              <button onClick={() => setShowAddStudentModal(false)} className="text-slate-400 hover:text-slate-600">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleAddStudentSubmit} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Student Full Name</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Student Full Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. OKAFOR EMMANUEL"
                   value={newStudentName}
                   onChange={(e) => setNewStudentName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399]"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003399]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">Matriculation Number</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Matriculation Number</label>
                 <input
                   type="text"
                   required
                   placeholder={`e.g. HND/${selectedCourse}/055`}
                   value={newStudentMatric}
                   onChange={(e) => setNewStudentMatric(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#003399]"
+                  className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#003399]"
                 />
               </div>
 
-              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-gray-100">
+              <div className="flex items-center justify-end space-x-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setShowAddStudentModal(false)}
-                  className="px-4 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100 rounded-xl"
+                  className="px-3.5 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#003399] hover:bg-[#002673] text-white text-xs font-bold rounded-xl shadow-sm"
+                  className="px-4 py-1.5 bg-[#003399] hover:bg-[#002673] text-white text-xs font-bold rounded-lg shadow-xs"
                 >
                   Add Student
                 </button>
