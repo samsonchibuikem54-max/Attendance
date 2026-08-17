@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import ClockHeaderBar from './components/ClockHeaderBar';
+import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AdminLoginPage from './pages/AdminLoginPage';
@@ -26,8 +27,8 @@ export default function App() {
 
   const isAdminPortal = pathname === '/admin' || pathname.startsWith('/admin');
 
-  // Lecturer Auth State (Default to 'login' for clean signed-out state)
-  const [lecturerAuthState, setLecturerAuthState] = useState('login'); // 'login' | 'register' | 'app'
+  // Lecturer Auth State (Default to 'home' for welcome landing page)
+  const [lecturerAuthState, setLecturerAuthState] = useState('home'); // 'home' | 'login' | 'register' | 'app'
   const [lecturerActiveTab, setLecturerActiveTab] = useState('dashboard');
   const [lecturer, setLecturer] = useState({
     name: 'MR IB',
@@ -155,7 +156,7 @@ export default function App() {
 
             <footer className="mt-10 pt-4 border-t border-gray-200/80 text-center text-xs text-gray-500 font-medium space-y-1">
               <p className="font-bold text-gray-700">
-                © 2026 Federal Polytechnic Oko. All Rights Reserved.
+                Developed & Designed by Samson Chibuikem © 2026 Federal Polytechnic Oko. All Rights Reserved.
               </p>
               <p className="text-[11px] text-gray-400">
                 HOD & System Administrator Control Portal
@@ -170,6 +171,19 @@ export default function App() {
   // ==========================================
   // RENDER LECTURER PORTAL (/)
   // ==========================================
+  if (lecturerAuthState === 'home') {
+    return (
+      <HomePage
+        goToLogin={() => setLecturerAuthState('login')}
+        goToRegister={() => setLecturerAuthState('register')}
+        goToAdmin={() => {
+          window.history.pushState({}, '', '/admin');
+          setPathname('/admin');
+        }}
+      />
+    );
+  }
+
   if (lecturerAuthState === 'login') {
     return (
       <LoginPage
@@ -234,7 +248,7 @@ export default function App() {
       <Sidebar
         activeTab={lecturerActiveTab}
         setActiveTab={setLecturerActiveTab}
-        onLogout={() => setLecturerAuthState('login')}
+        onLogout={() => setLecturerAuthState('home')}
         isMobileMenuOpen={isMobileMenuOpen}
         setIsMobileMenuOpen={setIsMobileMenuOpen}
         isAdminPortal={false}
@@ -246,7 +260,7 @@ export default function App() {
           lecturer={lecturer}
           onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           onNavigateTab={(tab) => setLecturerActiveTab(tab)}
-          onLogout={() => setLecturerAuthState('login')}
+          onLogout={() => setLecturerAuthState('home')}
         />
 
         <ClockHeaderBar />
@@ -258,7 +272,7 @@ export default function App() {
 
           <footer className="mt-10 pt-4 border-t border-gray-200/80 text-center text-xs text-gray-500 font-medium space-y-1">
             <p className="font-bold text-gray-700">
-              © 2026 Federal Polytechnic Oko. All Rights Reserved.
+              Developed & Designed by Samson Chibuikem © 2026 Federal Polytechnic Oko. All Rights Reserved.
             </p>
             <p className="text-[11px] text-gray-400">
               Fed Poly Oko Portal For Online Class Attendance Checking & Lecturer Management System
