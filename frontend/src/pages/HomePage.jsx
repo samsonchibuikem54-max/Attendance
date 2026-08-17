@@ -10,11 +10,9 @@ export default function HomePage({ goToLogin, goToRegister, goToApp }) {
       <div className="absolute top-1/3 -right-24 w-96 h-96 bg-yellow-400/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 left-1/3 w-[30rem] h-[30rem] bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Centered Logo & School Name Header */}
+      {/* Centered Logo & School Name Header (Clean Logo Alone Without Box or Border) */}
       <header className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center relative z-10 space-y-3">
-        <div className="p-3 bg-gradient-to-b from-yellow-400/20 to-amber-500/10 rounded-3xl border border-yellow-400/40 shadow-xl backdrop-blur-md">
-          <Logo size="lg" />
-        </div>
+        <Logo size="lg" />
         <div>
           <h1 className="font-black text-xl sm:text-3xl tracking-wide text-white leading-snug drop-shadow-md">
             FEDERAL POLYTECHNIC OKO
@@ -43,7 +41,7 @@ export default function HomePage({ goToLogin, goToRegister, goToApp }) {
         {/* Action Buttons (Gold & Deep Blue Mixture) */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md">
           
-          {/* Royal Blue Button with Gold Accent Hover */}
+          {/* Royal Blue Button */}
           <button
             onClick={goToApp || goToLogin}
             className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-black rounded-2xl text-sm shadow-xl border border-blue-400/30 transition-all transform hover:scale-[1.02]"
@@ -61,31 +59,31 @@ export default function HomePage({ goToLogin, goToRegister, goToApp }) {
 
         </div>
 
-        {/* Mixed Navy & Gold Feature Cards */}
+        {/* Feature Cards */}
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full text-left">
           
-          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/20 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
             <h3 className="font-black text-sm text-yellow-300">Live Attendance Sheet</h3>
             <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Mark student presence with single-click toggle controls during lectures.
             </p>
           </div>
 
-          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/20 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
             <h3 className="font-black text-sm text-yellow-300">Gradebook & Scores</h3>
             <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Record CA tests, attendance scores, and final exam marks with auto grading.
             </p>
           </div>
 
-          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/20 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
             <h3 className="font-black text-sm text-yellow-300">Multi-Date Calendar</h3>
             <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Take attendance for any academic date with full history tracking.
             </p>
           </div>
 
-          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/30 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
+          <div className="bg-[#091D3B]/90 p-5 rounded-2xl border border-yellow-400/20 shadow-xl backdrop-blur-xs transform hover:-translate-y-1 transition-transform">
             <h3 className="font-black text-sm text-yellow-300">Software & Networking</h3>
             <p className="text-xs text-blue-100 mt-2 font-medium leading-relaxed">
               Tailored rosters for Software and Networking departments across ND & HND.

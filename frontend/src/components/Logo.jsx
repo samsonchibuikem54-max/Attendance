@@ -8,7 +8,7 @@ export default function Logo({ size = 'md', className = '' }) {
       <img
         src="/logo.jpg"
         alt="Federal Polytechnic Oko Emblem"
-        className="w-full h-full object-contain drop-shadow-md rounded-full bg-white p-0.5"
+        className="w-full h-full object-contain drop-shadow-md"
       />
     </div>
   );
