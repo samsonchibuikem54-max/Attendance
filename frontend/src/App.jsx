@@ -156,7 +156,7 @@ export default function App() {
 
             <footer className="mt-10 pt-4 border-t border-gray-200/80 text-center text-xs text-gray-500 font-medium space-y-1">
               <p className="font-bold text-gray-700">
-                Developed & Designed by Samson Chibuikem © 2026 Federal Polytechnic Oko. All Rights Reserved.
+                Developed & Designed by samzzy.dev © 2026 Federal Polytechnic Oko. All Rights Reserved.
               </p>
               <p className="text-[11px] text-gray-400">
                 HOD & System Administrator Control Portal

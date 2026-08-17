@@ -97,7 +97,7 @@ export default function HomePage({ goToLogin, goToRegister, goToApp }) {
       {/* Footer with Samson Chibuikem Credit */}
       <footer className="w-full border-t border-yellow-400/30 pt-5 text-center text-xs text-blue-200 font-medium relative z-10 space-y-1">
         <p className="font-black text-yellow-300 text-sm tracking-wide">
-          Developed & Designed by Samson Chibuikem
+          Developed & Designed by samzzy.dev
         </p>
         <p className="text-[11px] text-blue-200 font-bold">
           © 2026 Federal Polytechnic Oko. All Rights Reserved.

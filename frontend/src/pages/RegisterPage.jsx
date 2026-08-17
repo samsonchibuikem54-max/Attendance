@@ -194,7 +194,7 @@ export default function RegisterPage({ onRegister, goToLogin, goToHome }) {
       {/* Official Federal Poly Oko Footer */}
       <footer className="mt-8 text-center text-xs text-blue-200 font-medium relative z-10 space-y-1">
         <p className="font-black text-yellow-300 text-sm tracking-wide">
-          Developed & Designed by Samson Chibuikem
+          Developed & Designed by samzzy.dev
         </p>
         <p className="text-[11px] text-blue-200 font-bold">
           © 2026 Federal Polytechnic Oko. All Rights Reserved.
