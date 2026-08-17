@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { User, Mail, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { User, Mail, Eye, EyeOff, AlertCircle, ArrowLeft } from 'lucide-react';
 import Logo from '../components/Logo';
 import axios from 'axios';
 
-export default function RegisterPage({ onRegister, goToLogin }) {
+export default function RegisterPage({ onRegister, goToLogin, goToHome }) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -42,33 +42,47 @@ export default function RegisterPage({ onRegister, goToLogin }) {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col justify-between bg-[#071933] text-white relative overflow-hidden font-sans py-8 px-4">
+    <div className="min-h-screen w-full flex flex-col justify-between bg-gradient-to-br from-[#051329] via-[#071933] to-[#0D284D] text-white relative overflow-hidden font-sans py-8 px-4">
       
+      {/* Background Swirl Effects */}
+      <div className="absolute -top-32 -left-32 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Top Bar with Back to Home Button */}
+      <div className="w-full max-w-md mx-auto relative z-10 flex items-center justify-between">
+        <button
+          onClick={goToHome}
+          className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-yellow-300 rounded-xl text-xs font-black transition-all border border-yellow-400/30"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Home</span>
+        </button>
+      </div>
+
+      {/* Main Card Container */}
       <div className="w-full max-w-md mx-auto relative z-10 my-auto">
-        
-        {/* Authentic Executive Polytechnic Card */}
-        <div className="w-full bg-[#0A1F3D] text-white rounded-3xl p-8 border border-amber-500/30 shadow-2xl">
+        <div className="w-full bg-[#091D3B] text-white rounded-3xl p-8 border border-yellow-400/40 shadow-2xl backdrop-blur-md">
           
           {/* Crest Logo & Header */}
           <div className="flex flex-col items-center text-center mb-5">
-            <Logo size="lg" className="mb-3" />
-            <h1 className="text-xl font-black text-white tracking-tight">
+            <Logo size="lg" className="mb-3 transform hover:scale-105 transition-transform" />
+            <h1 className="text-xl font-black text-white tracking-tight drop-shadow-sm">
               FEDERAL POLYTECHNIC OKO
             </h1>
-            <p className="text-[10px] font-extrabold text-amber-400 tracking-widest uppercase mt-1">
+            <p className="text-[10px] font-extrabold text-yellow-400 tracking-widest uppercase mt-1">
               ATTENDANCE & ACADEMIC SYSTEM
             </p>
 
-            <div className="mt-4 pt-3 border-t border-blue-900/60 w-full">
-              <h2 className="text-lg font-bold text-white">Create New Account</h2>
+            <div className="mt-4 pt-3 border-t border-blue-900/80 w-full">
+              <h2 className="text-lg font-extrabold text-white">Create New Account</h2>
               <p className="text-xs text-blue-200 font-medium mt-0.5">Fill in your details to create your lecturer account</p>
             </div>
           </div>
 
           {/* Error Alert */}
           {error && (
-            <div className="mb-4 p-3 bg-red-950/80 border border-red-500/60 text-red-200 rounded-xl text-xs flex items-center space-x-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-400" />
+            <div className="mb-4 p-3 bg-rose-950/80 border border-rose-500/60 text-rose-200 rounded-xl text-xs flex items-center space-x-2">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
               <span>{error}</span>
             </div>
           )}
@@ -77,7 +91,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Full Name */}
             <div>
-              <label className="block text-xs font-bold text-amber-300 mb-1">Full Name</label>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Full Name</label>
               <div className="relative">
                 <input
                   type="text"
@@ -85,7 +99,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 bg-[#05152B] text-white placeholder-blue-300/50 font-medium"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
                 />
                 <User className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
               </div>
@@ -93,7 +107,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-bold text-amber-300 mb-1">Institutional Email</label>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Institutional Email</label>
               <div className="relative">
                 <input
                   type="email"
@@ -101,7 +115,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 bg-[#05152B] text-white placeholder-blue-300/50 font-medium"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
                 />
                 <Mail className="w-4 h-4 text-blue-400 absolute right-3.5 top-3" />
               </div>
@@ -109,7 +123,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
 
             {/* Password */}
             <div>
-              <label className="block text-xs font-bold text-amber-300 mb-1">Password</label>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -117,7 +131,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a password"
-                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 bg-[#05152B] text-white placeholder-blue-300/50 font-medium"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
                 />
                 <button
                   type="button"
@@ -131,7 +145,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
 
             {/* Confirm Password */}
             <div>
-              <label className="block text-xs font-bold text-amber-300 mb-1">Confirm Password</label>
+              <label className="block text-xs font-bold text-yellow-300 mb-1">Confirm Password</label>
               <div className="relative">
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
@@ -139,7 +153,7 @@ export default function RegisterPage({ onRegister, goToLogin }) {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm your password"
-                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 bg-[#05152B] text-white placeholder-blue-300/50 font-medium"
+                  className="w-full px-3.5 py-2.5 pr-10 text-xs border border-blue-700/80 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-all bg-[#05162D] text-white placeholder-blue-300/60 font-medium"
                 />
                 <button
                   type="button"
@@ -155,18 +169,18 @@ export default function RegisterPage({ onRegister, goToLogin }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-blue-950 font-black rounded-xl shadow-lg transition-all text-xs mt-3 disabled:opacity-50"
+              className="w-full py-3 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-500 hover:to-amber-600 text-blue-950 font-black rounded-xl shadow-xl transition-all text-xs mt-3 border border-yellow-300 disabled:opacity-50"
             >
               {loading ? <span>Creating account...</span> : <span>Register Account</span>}
             </button>
           </form>
 
           {/* Footer Link to Login */}
-          <div className="mt-5 pt-4 border-t border-blue-900/60 text-center text-xs text-blue-200 font-medium">
+          <div className="mt-5 pt-4 border-t border-blue-900/80 text-center text-xs text-blue-200 font-medium">
             Already have an account?{' '}
             <button
               onClick={goToLogin}
-              className="text-amber-400 font-black hover:underline focus:outline-none"
+              className="text-yellow-400 font-black hover:underline focus:outline-none"
             >
               Login here
             </button>
@@ -176,11 +190,11 @@ export default function RegisterPage({ onRegister, goToLogin }) {
       </div>
 
       {/* Official Federal Poly Oko Footer */}
-      <footer className="mt-8 text-center text-xs text-blue-300 font-medium space-y-1">
-        <p className="font-extrabold text-white text-sm">
+      <footer className="mt-8 text-center text-xs text-blue-200 font-medium relative z-10 space-y-1">
+        <p className="font-black text-yellow-300 text-sm tracking-wide">
           Developed & Designed by Samson Chibuikem
         </p>
-        <p className="text-[11px] text-blue-300">
+        <p className="text-[11px] text-blue-200 font-bold">
           © 2026 Federal Polytechnic Oko. All Rights Reserved.
         </p>
       </footer>

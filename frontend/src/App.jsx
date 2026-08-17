@@ -186,6 +186,7 @@ export default function App() {
       <LoginPage
         onLogin={handleLecturerLogin}
         goToRegister={() => setLecturerAuthState('register')}
+        goToHome={() => setLecturerAuthState('home')}
       />
     );
   }
@@ -195,6 +196,7 @@ export default function App() {
       <RegisterPage
         onRegister={handleLecturerRegister}
         goToLogin={() => setLecturerAuthState('login')}
+        goToHome={() => setLecturerAuthState('home')}
       />
     );
   }
