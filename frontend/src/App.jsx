@@ -128,7 +128,7 @@ export default function App() {
     }
 
     return (
-      <div className="flex h-screen w-screen overflow-hidden bg-[#EAEFF5]">
+      <div className="flex h-screen w-screen overflow-hidden bg-[#F8FAFC]">
         <Sidebar
           activeTab={adminActiveTab}
           setActiveTab={setAdminActiveTab}
@@ -243,7 +243,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#EAEFF5]">
+    <div className="flex h-screen w-screen overflow-hidden bg-[#F8FAFC]">
       <Sidebar
         activeTab={lecturerActiveTab}
         setActiveTab={setLecturerActiveTab}
